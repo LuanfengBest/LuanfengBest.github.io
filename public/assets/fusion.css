@@ -1,0 +1,59 @@
+/* Interface Lab + Atelier. Loaded after the page-specific styles. */
+:root{--fusion-surface:#fff7f5;--fusion-low:#f3e4e6}
+.fusion-magnetic{translate:var(--magnet-x,0px) var(--magnet-y,0px);transition:translate .22s cubic-bezier(.2,.8,.2,1),transform .25s,background .25s,box-shadow .25s}
+.atelier-toolbar button:disabled{cursor:default;opacity:.5}
+.atelier-toolbar [data-fusion-theme]{border:1px solid var(--rule);padding-inline:13px}
+.atelier-toolbar [data-fusion-theme][aria-pressed=true]{text-decoration:none;background:var(--ink);color:var(--paper)}
+.contact-copy-status:not(:empty){animation:fusion-receipt .3s ease-out}
+@keyframes fusion-receipt{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+
+/* One opening: the existing automatic scene lifts like the Lab's curtain. */
+
+
+.home-intro-page-enter{animation:none}
+.fusion-headline-line{display:block;overflow:clip;padding-bottom:.08em;margin-bottom:-.08em}
+.fusion-headline-line>span{display:block}
+.home-intro-page-enter .fusion-headline-line>span{animation:fusion-line-reveal .65s cubic-bezier(.18,.7,.2,1) .18s both}
+.home-intro-page-enter .fusion-headline-line:nth-child(2)>span{animation-delay:.27s}
+.home-intro-page-enter .fusion-headline-line:nth-child(3)>span{animation-delay:.36s}
+.home-intro-page-enter .fusion-headline-line:nth-child(4)>span{animation-delay:.45s}
+.home-intro-page-enter .atelier-portrait-frame{animation:fusion-photo-reveal 1.05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fusion-line-reveal{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes fusion-photo-reveal{from{clip-path:circle(0%);scale:.9}to{clip-path:circle(72%);scale:1}}
+
+/* Midnight is an optional inversion of the same navy / blush / red palette. */
+html.fusion-midnight{background:#20225d;color-scheme:dark}
+body.fusion-midnight{--paper:#20225d;--ink:#fbeae7;--accent:#e03347;--rule:rgba(251,234,231,.25);--muted:#d5c9dc;--wash:rgba(251,234,231,.05);--fusion-surface:#2b2d77;--fusion-low:#282a6c;background:var(--paper);color:var(--ink)}
+body.fusion-midnight .home-atelier{--atelier-paper:var(--paper);--atelier-ink:var(--ink);--atelier-accent:var(--accent);--atelier-rule:var(--rule);--atelier-muted:var(--muted)}
+body.fusion-midnight .atelier-flagship{--atelier-paper:#fbeae7;--atelier-ink:#2b2d77;--atelier-rule:rgba(251,234,231,.25);--atelier-muted:#d5c9dc;border:1px solid var(--atelier-rule)}
+body.fusion-midnight .site-header{background:rgba(32,34,93,.94)}
+body.fusion-midnight .atelier-toolbar{border-color:var(--rule)}
+body.fusion-midnight .atelier-toolbar button{color:var(--ink)}
+body.fusion-midnight .atelier-toolbar button:hover{background:var(--wash)}
+body.fusion-midnight .atelier-toolbar [data-fusion-theme][aria-pressed=true]{background:var(--ink);color:var(--paper)}
+body.fusion-midnight .atelier-project-small{background:var(--fusion-surface)}
+body.fusion-midnight .atelier-project-career-compass{background:var(--fusion-low)}
+body.fusion-midnight :is(.principle-card,.metric-card,.education-card,.module-card){background:var(--fusion-surface)}
+body.fusion-midnight .atelier-writing-link:hover,body.fusion-midnight .writing-row:hover{background:var(--wash)}
+body.fusion-midnight .atelier-palette{background:var(--paper);color:var(--ink);border-color:var(--rule)}
+body.fusion-midnight .palette-search,body.fusion-midnight .palette-footer{border-color:var(--rule)}
+body.fusion-midnight .palette-search :is(input,button){color:var(--ink);border-color:var(--rule)}
+body.fusion-midnight .palette-search input::placeholder{color:var(--muted);opacity:1}
+body.fusion-midnight .palette-results>a:hover,body.fusion-midnight .palette-results>a:focus-visible{background:var(--wash)}
+body.fusion-midnight .palette-ask{background:var(--ink);color:var(--paper)}
+body.fusion-midnight .contact-footer{--contact-paper:var(--paper);--contact-ink:var(--ink)}
+body.fusion-midnight .journey-has-explorer{--journey-paper:var(--paper);--journey-ink:var(--ink)}
+body.fusion-midnight .lwa-root{--lwa-paper:#20225d;--lwa-ink:#fbeae7;--lwa-rule:rgba(251,234,231,.25);--lwa-muted:#d5c9dc;--lwa-wash:rgba(251,234,231,.055)}
+body.fusion-midnight :is(.eyebrow,.contact-eyebrow){color:#f49aa4}
+body.fusion-midnight .atelier-flagship .eyebrow{color:#efd0cd}
+body.fusion-midnight :is(.aipm-diagram,.aipm-diagram-node){color:#2b2d77}
+body.fusion-midnight .aipm-diagram .eyebrow{color:#2b2d77}
+body.fusion-midnight .skip-link{background:var(--ink);color:var(--paper)}
+
+body.fusion-tab-inactive .home-atelier *,body.fusion-tab-inactive .life-deck-page *{animation-play-state:paused!important}
+body.motion-paused .fusion-magnetic{translate:0 0!important}
+body.motion-paused .fusion-headline-line>span{transform:none!important}
+@media(hover:none),(pointer:coarse){.fusion-magnetic{translate:0 0!important}}
+@media(prefers-reduced-motion:reduce){.fusion-magnetic{translate:0 0!important}.home-intro-page-enter .fusion-headline-line>span,.home-intro-page-enter .atelier-portrait-frame,.contact-copy-status:not(:empty){animation:none!important}}
+
+@media(hover:hover) and (pointer:fine){.atelier-project-small.atelier-interactive{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}}

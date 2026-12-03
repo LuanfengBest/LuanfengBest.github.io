@@ -1,0 +1,55 @@
+/* The composite keeps its natural color and transparent edges on the paper background. */
+.journey.journey-planet-section {
+  padding: 28px 0 36px;
+  border-bottom: 1px solid var(--rule, rgba(43, 45, 119, .2));
+  color: #2b2d77;
+  background: #fbeae7;
+}
+
+.journey-planet-section .journey-planet {
+  width: min(100%, 820px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.journey-planet-section .journey-planet > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+  transform: none;
+}
+
+.journey-planet-section .journey-planet > figcaption {
+  padding: 15px 0 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  color: #2b2d77;
+}
+
+@media (max-width: 720px) {
+  .journey.journey-planet-section { padding: 21px 0 28px; }
+  .journey-planet-section .journey-planet > figcaption { padding-top: 12px; }
+}
+
+.journey-composite { width: 100%; position: relative; aspect-ratio: 1; isolation: isolate; }
+.journey-composite .journey-world { display: block; width: 100%; height: auto; }
+.journey-composite .journey-person {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 11%;
+  height: 70%;
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 97%, transparent 100%);
+}
