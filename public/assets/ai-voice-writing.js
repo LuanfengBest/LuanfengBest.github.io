@@ -3,7 +3,7 @@ import { voiceContent } from './ai-voice-content.js';
 
 const copy = {
  zh: {
-  category:'学习笔记', label:'AI 语音 · 产品观察', deck:'从一次产品体验出发，拆开语音产品的交付、技术链路与竞争壁垒。', author:'魏鸾锋', date:'2026 年 12 月', contents:'文章目录', back:'返回 Writing',
+  category:'产品思考', label:'AI 语音 · 产品观察', deck:'从一次产品体验出发，拆开语音产品的交付、技术链路与竞争壁垒。', author:'魏鸾锋', date:'2026 年 12 月', contents:'文章目录', back:'返回 Writing',
   forms:['输入','成稿','执行'], promises:['把话说对','把想法整理好','把事做完'], outputs:['可编辑的文字','可以直接使用的文稿','任务结果与进度'],
   formTitle:'同样是开口说话，交付的东西不同。', formHint:'选择一种形态，对照它的链路和产物。', pipelineTitle:'从声音到结果：三条典型技术链路', pipelineHint:'语音处理相互复用，区别在于后续如何理解、组织和执行。',
   mapTitle:'一层基础能力，五类产品方向', mapHint:'点击分类，可查看下方产品对照表。', supply:'能力供给层', supplyText:'ASR / TTS / 实时语音模型 / ElevenAPI',
@@ -16,7 +16,7 @@ const copy = {
   close:'从识别准确，到理解意图，再到执行任务。', closeBody:'个人上下文、分发入口、低延迟与可靠执行，决定语音能否成为持续使用的 Agent 入口。'
  },
  en: {
-  category:'Learning notes',label:'AI VOICE · PRODUCT NOTES',deck:'A hands-on look at what voice products deliver, how they work, and where defensibility is shifting.',author:'Luanfeng Wei',date:'December 2026',contents:'In this article',back:'Back to Writing',
+  category:'Product thinking',label:'AI VOICE · PRODUCT NOTES',deck:'A hands-on look at what voice products deliver, how they work, and where defensibility is shifting.',author:'Luanfeng Wei',date:'December 2026',contents:'In this article',back:'Back to Writing',
   forms:['Input','Drafting','Execution'],promises:['Capture the words','Shape the deliverable','Complete the task'],outputs:['Editable text','A ready-to-use draft','Task results and progress'],
   formTitle:'The same act of speaking. Different deliverables.',formHint:'Choose a form to compare its pipeline and output.',pipelineTitle:'From speech to results: three typical pipelines',pipelineHint:'The speech components overlap; the difference is what happens after recognition.',
   mapTitle:'One enabling layer. Five product directions.',mapHint:'Choose a category to jump to its comparison below.',supply:'Enabling infrastructure',supplyText:'ASR / TTS / real-time voice models / ElevenAPI',
