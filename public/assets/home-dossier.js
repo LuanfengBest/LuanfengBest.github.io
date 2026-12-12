@@ -1,3 +1,4 @@
+import {writingDate} from './writing-dates.js';
 import {readingCarouselView} from './reading-carousel.js';
 import {profile, writings} from './content.js';
 import {narrative, homepagePrinciples, homepageDossier} from './revision-data.js';
@@ -41,7 +42,7 @@ export function homeDossierView(lang) {
   ${heading(bi('能力增长曲线',"CAPABILITY GROWTH CURVE"),bi('同一条问题线，三段能力积累。',"One question. <em>Three stages of growth.</em>"),`<a class="text-link" href="/experience/">${bi('完整经历与课程','Experience & coursework')}</a>`,'','home-growth-label')}
   <div class="atelier-milestones">${d.milestones.map(m=>m.tracks?`<div class="atelier-milestone-dual">${m.tracks.map(renderMilestone).join('')}</div>`:renderMilestone(m)).join('')}</div>
  </section>
- <section class="atelier-section atelier-writing" id="thinking">${heading('THINKING IN PROGRESS',bi('学到什么，又开始追问什么。','What I am learning. <em>What I am questioning.</em>'),`<a href="/writing/" class="text-link">${bi('全部文章','All writing')}</a>`)}<div class="atelier-writing-list">${['agent-landscape','what-ai-product-means','career-retrospective'].map(id=>writings.find(w=>w.id===id)).filter(Boolean).map(w=>`<a href="${w.href||`/writing/${w.id}/`}" class="atelier-writing-link" data-atelier-reveal><span class="eyebrow">${t(w.label)}</span><h3>${t(w.title)}</h3><span class="atelier-writing-state">${t(w.state)}</span></a>`).join('')}</div></section>
+ <section class="atelier-section atelier-writing" id="thinking">${heading('THINKING IN PROGRESS',bi('学到什么，又开始追问什么。','What I am learning. <em>What I am questioning.</em>'),`<a href="/writing/" class="text-link">${bi('全部文章','All writing')}</a>`)}<div class="atelier-writing-list">${['agent-landscape','what-ai-product-means','career-retrospective'].map(id=>writings.find(w=>w.id===id)).filter(Boolean).map(w=>`<a href="${w.href||`/writing/${w.id}/`}" class="atelier-writing-link" data-atelier-reveal><span class="eyebrow">${t(w.label)}</span><h3>${t(w.title)}</h3><span class="atelier-writing-state">${t(w.state)}</span>${writingDate(w.id,lang)}</a>`).join('')}</div></section>
  ${readingCarouselView(lang)}
  </div>`;
 }

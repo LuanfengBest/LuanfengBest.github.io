@@ -50,6 +50,9 @@
   "/assets/life-deck.js",
   "/assets/notion-cases.css",
   "/assets/notion-cases.js",
+  "/assets/personal-agent-content.js",
+  "/assets/personal-agent-writing.css",
+  "/assets/personal-agent-writing.js",
   "/assets/places/beijing.jpg",
   "/assets/places/new-haven.jpg",
   "/assets/places/shanxi.jpg",
@@ -63,5 +66,7 @@
   "/assets/revision-data.js",
   "/assets/revision.css",
   "/assets/styles.css",
-  "/assets/views-v2.js"
+  "/assets/views-v2.js",
+  "/assets/writing-dates.css",
+  "/assets/writing-dates.js"
 ]

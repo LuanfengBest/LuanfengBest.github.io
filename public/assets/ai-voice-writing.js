@@ -1,3 +1,4 @@
+import {writingDate} from './writing-dates.js';
 import { voiceContent } from './ai-voice-content.js';
 
 const copy = {
@@ -44,7 +45,7 @@ export function voiceArticle(language='zh'){
  const lang=language==='en'?'en':'zh', c=copy[lang], sections=voiceContent.sections[lang];
  const title=voiceContent.title[lang].replace(lang==='zh'?'：':': ',lang==='zh'?'：</span> <span>':':</span> <span>');
  const bars=Array.from({length:36},(_,i)=>`<i style="--height:${10+Math.round(Math.abs(Math.sin(i*.61))*42)}px;--delay:${i*-.08}s"></i>`).join('');
- return `<div class="case-breadcrumb"><a href="/writing/?lang=${lang}">Writing</a><span>/</span><span>${c.category}</span></div><article class="voice-article"><header class="voice-header" data-cms-scope="voice-header"><div class="voice-kicker"><span>${c.label}</span><time datetime="2026-12">${c.date}</time></div><h1><span>${title}</span></h1><p class="voice-deck">${c.deck}</p><div class="voice-byline"><span>${c.author}</span><div class="voice-wave" aria-hidden="true" data-cms-ignore>${bars}</div></div></header><div class="voice-layout"><nav class="voice-toc" aria-label="${c.contents}"><span>${c.contents}</span>${sections.map(s=>`<a href="#voice-${s.id}">${s.title}</a>`).join('')}</nav><div class="voice-body">${sections.map(s=>{
+ return `<div class="case-breadcrumb"><a href="/writing/?lang=${lang}">Writing</a><span>/</span><span>${c.category}</span></div><article class="voice-article"><header class="voice-header" data-cms-scope="voice-header"><div class="voice-kicker"><span>${c.label}</span>${writingDate('ai-voice-products',lang)}</div><h1><span>${title}</span></h1><p class="voice-deck">${c.deck}</p><div class="voice-byline"><span>${c.author}</span><div class="voice-wave" aria-hidden="true" data-cms-ignore>${bars}</div></div></header><div class="voice-layout"><nav class="voice-toc" aria-label="${c.contents}"><span>${c.contents}</span>${sections.map(s=>`<a href="#voice-${s.id}">${s.title}</a>`).join('')}</nav><div class="voice-body">${sections.map(s=>{
   let body=s.body.replace('<!-- PRODUCT_MAP -->',productMap(c)).replace('<!-- PIPELINES -->',pipelineChart(c));
   if(s.id==='forms')body=formExplorer(c)+body;
   if(s.id==='map'){
